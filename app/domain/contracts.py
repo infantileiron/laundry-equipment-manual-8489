@@ -7,6 +7,7 @@ PROFILE = {
     "workflow": [
         "07:30 店长清点滨河、塔东两店的日常操作说明和当前印发页。",
         "08:00 领班用本人账号查本店洗涤剂补领卡和绒屑盒登记页。",
+        "08:10 旧补领单按用途追换号记录到现行签收页；单号连换两次或拆成日用、团单两支时按支解析。",
         "08:15 接续上一问时，系统复核同一操作人、会话序号和可访问的手册快照。",
         "08:25 原样引用匹配句并标出章节和页码；无足够证据时建议现场核对。",
         "09:00 收回旧交接页，当前快照立即使旧会话承接标识失效。",
@@ -31,6 +32,26 @@ RECORDS = [
      "title": "滨河复核员值班手册", "section": "洗涤剂异常回签", "page": 15, "edition": "2026-11",
      "tags": ["洗涤剂", "批号", "复核"],
      "text": "领班将异常回签连同用品卡副页封入当日留档夹。"},
+    # 补领单换号与签收页样例：L-07 连换两次，并在第二次换号时拆成日用与团单两支。
+    # 换号记录与签收页按 effective 排序解析，不依赖到店先后。
+    {"id": "SLIP-L07", "kind": "slip", "branch": "滨河", "number": "L-07", "purpose": None,
+     "title": "旧补领单 L-07", "effective": "2026-09-02", "operators": ["demo-viewer", "river-lead"]},
+    {"id": "RN-L07-L11", "kind": "renumber", "branch": "滨河", "from": "L-07", "to": "L-11",
+     "purpose": "日用", "effective": "2026-10-01", "operators": ["demo-viewer", "river-lead"]},
+    {"id": "RN-L11-L19", "kind": "renumber", "branch": "滨河", "from": "L-11", "to": "L-19",
+     "purpose": "日用", "effective": "2026-11-05", "operators": ["demo-viewer", "river-lead"]},
+    {"id": "RN-L07-G21", "kind": "renumber", "branch": "滨河", "from": "L-07", "to": "G-21",
+     "purpose": "团单", "effective": "2026-10-01", "operators": ["demo-viewer", "river-lead"]},
+    {"id": "CL-H-SIGN-DAY", "kind": "signature_page", "branch": "滨河", "number": "L-19",
+     "purpose": "日用", "signer": "班次领用员", "effective": "2026-11-06", "page": 9,
+     "edition": "2026-11", "title": "滨河日用品补领签收页", "section": "补领单签收",
+     "text": "日用品补领单由当班领用员在签收页签名；旧号 L-07、L-11 一律按 L-19 现行页办理。",
+     "operators": ["demo-viewer", "river-lead"]},
+    {"id": "CL-H-SIGN-GROUP", "kind": "signature_page", "branch": "滨河", "number": "G-21",
+     "purpose": "团单", "signer": "团单保管员", "effective": "2026-11-05", "page": 12,
+     "edition": "2026-11", "title": "滨河团体单补领签收页", "section": "补领单签收",
+     "text": "团体单补领单由团单保管员签收；与日用品签收人不同，单据须写明用途。",
+     "operators": ["demo-viewer", "river-lead"]},
 ]
 POLICY = {"principals": {"demo-viewer": ["滨河"], "river-lead": ["滨河"], "east-lead": ["塔东"]},
           "cutoff": 2, "enabled": True}
@@ -40,6 +61,7 @@ COMMANDS = {"remember_answer": "按账号保存一次已引用回答供当前对
 DEMOS = [
     ({"branch": "滨河", "text": "绒屑盒清洁交接在哪里登记"}, "CL-H-LINT"),
     ({"branch": "滨河", "text": "洗涤剂补领的批号和单据怎么填写"}, "CL-H-DETERGENT"),
+    ({"branch": "滨河", "text": "旧补领单 L-07 是日用，该找谁签收"}, "CL-H-SIGN-DAY"),
     ({"branch": "塔东", "text": "绒屑盒清洁交接"}, None),
     ({"branch": "滨河", "text": "今天下雨吗"}, None),
 ]

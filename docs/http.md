@@ -20,5 +20,11 @@
 | GET | /v1/audit | after |
 | GET | /v1/measurements | generation |
 
+search 的 query 支持 `branch`、`text`，补领单签收问题还可带 `slip` 和 `purpose`（`日用` 或 `团单`）。
+`slip` 缺省时从 `text` 中识别单号；`text` 未写用途时按换号记录与签收页拆出的分支处理。
+补领单追号结果可能带 `abstention = clarify_purpose`（附 `clarification.options`，日用与团单签收人不同，需先问清用途）或
+`abstention = verify_onsite`（附 `verification.reason`，如现行页已撤回、旧页已撤、印发中断后绕回旧号，需现场核对）。
+旧版签收页仍可用时照常返回，并在条目的 `version = old` 与 `note` 中注明是旧版。
+
 变更请求需指定 Idempotency-Key。同账号使用相同键重放内容会读回原结果。换内容须换键。
 输入错误、未授权、版本冲突分别返回 400、401/403、409。错误响应带 error 和 message。

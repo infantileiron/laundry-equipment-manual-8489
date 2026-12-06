@@ -103,6 +103,7 @@
         "app/search.py",
         "app/domain/contracts.py",
         "app/domain/engine.py",
+        "app/domain/signoff.py",
         "app/domain/workflow.py"
       ],
       "tests": [
@@ -113,11 +114,42 @@
         "tests/test_domain.py::ManualRetrieval.test_current_owned_follow_up",
         "tests/test_domain.py::ManualRetrieval.test_policy_generation_invalidates_old_answer",
         "tests/test_domain.py::ManualRetrieval.test_unrelated_turn_does_not_expire_manual_snapshot",
-        "tests/test_domain.py::ManualRetrieval.test_withdrawal_permission"
+        "tests/test_domain.py::ManualRetrieval.test_withdrawal_permission",
+        "tests/test_signoff.py::SlipSignoff.test_renumbered_twice_reaches_current_page",
+        "tests/test_signoff.py::SlipSignoff.test_split_branches_with_different_signers_ask_for_purpose",
+        "tests/test_signoff.py::SlipSignoff.test_purpose_argument_disambiguates_split",
+        "tests/test_signoff.py::SlipSignoff.test_split_branches_with_same_signer_do_not_ask",
+        "tests/test_signoff.py::SlipSignoff.test_daily_new_page_arrived_group_missing_does_not_block_daily",
+        "tests/test_signoff.py::SlipSignoff.test_group_new_page_arrived_daily_missing_does_not_block_group",
+        "tests/test_signoff.py::SlipSignoff.test_withdrawn_old_page_requires_on_site_check",
+        "tests/test_signoff.py::SlipSignoff.test_withdrawn_current_page_requires_on_site_check",
+        "tests/test_signoff.py::SlipSignoff.test_print_resume_loop_back_to_old_number_requires_check",
+        "tests/test_signoff.py::SlipSignoff.test_arrival_order_does_not_change_resolution",
+        "tests/test_signoff.py::SlipSignoff.test_other_branch_and_other_operator_cannot_read"
       ]
     }
   ],
   "pitfalls": [
+    {
+      "risk": "换号记录与签收页乱序到店，凭到店顺序追号会追错现行签收页",
+      "test": "tests/test_signoff.py::SlipSignoff.test_arrival_order_does_not_change_resolution"
+    },
+    {
+      "risk": "补领单未写用途，日用和团单签收人不同却直接给出单一签收人",
+      "test": "tests/test_signoff.py::SlipSignoff.test_split_branches_with_different_signers_ask_for_purpose"
+    },
+    {
+      "risk": "团单新页未到拖住日用单，或旧版签收页未标注让人送错人",
+      "test": "tests/test_signoff.py::SlipSignoff.test_daily_new_page_arrived_group_missing_does_not_block_daily"
+    },
+    {
+      "risk": "新旧签收页均已撤回仍按旧号交付",
+      "test": "tests/test_signoff.py::SlipSignoff.test_withdrawn_old_page_requires_on_site_check"
+    },
+    {
+      "risk": "印发中断恢复后号段绕回旧号仍照常解析",
+      "test": "tests/test_signoff.py::SlipSignoff.test_print_resume_loop_back_to_old_number_requires_check"
+    },
     {
       "risk": "相同序号描述不同内容会导致部分批次提交",
       "test": "tests/test_ingest.py::IngestTests.test_conflicting_same_sequence_rolls_entire_batch_back"
